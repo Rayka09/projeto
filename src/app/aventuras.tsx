@@ -98,4 +98,4 @@ const styles = StyleSheet.create({
     color: '#aaa',
     fontSize: 10,
   },
-});
+}); 
