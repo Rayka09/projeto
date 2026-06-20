@@ -1,58 +1,71 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { Image, Platform, StyleSheet, TextInput, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
 export default function HomeScreen() {
+  // Estados para os campos de cadastro
+  const [nome, setNome] = useState('');
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
+        
+        {/* Logo Livraria Girls MRM e Boas-vindas */}
         <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
+          <Image 
+            // Certifique-se de que o nome do arquivo na pasta é exatamente este:
+            source={require('../../assets/images/livraria.png.png')} 
+            style={styles.logo}
+            resizeMode="contain"
+          />
           <ThemedText type="title" style={styles.title}>
-            maria to&nbsp;Expo
+            Bem-vindo
           </ThemedText>
         </ThemedView>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        {/* Formulário de Cadastro de Usuário */}
+        <ThemedView type="backgroundElement" style={styles.formContainer}>
+          <ThemedText type="subtitle" style={styles.formHeader}>
+            Cadastro de Usuário
+          </ThemedText>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+          <TextInput
+            style={styles.input}
+            placeholder="Nome completo"
+            placeholderTextColor="#999"
+            value={nome}
+            onChangeText={setNome}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
+
+          <TextInput
+            style={styles.input}
+            placeholder="E-mail"
+            placeholderTextColor="#999"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            value={email}
+            onChangeText={setEmail}
           />
+
+          <TextInput
+            style={styles.input}
+            placeholder="Senha"
+            placeholderTextColor="#999"
+            secureTextEntry
+            value={senha}
+            onChangeText={setSenha}
+          />
+
+          <TouchableOpacity style={styles.button} onPress={() => alert('Cadastro enviado!')}>
+            <ThemedText style={styles.buttonText}>Criar Conta</ThemedText>
+          </TouchableOpacity>
         </ThemedView>
 
         {Platform.OS === 'web' && <WebBadge />}
@@ -78,21 +91,52 @@ const styles = StyleSheet.create({
   heroSection: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    marginTop: Spacing.four,
+    gap: Spacing.two,
+  },
+  logo: {
+    width: 180, // Tamanho da logo Livraria Girls
+    height: 180,
   },
   title: {
     textAlign: 'center',
+    textTransform: 'capitalize',
   },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
+  formContainer: {
     gap: Spacing.three,
     alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
+    paddingHorizontal: Spacing.four,
+    paddingVertical: Spacing.five,
     borderRadius: Spacing.four,
+    backgroundColor: '#fff3f5', // Um fundo levemente rosado para combinar com a logo
+    borderWidth: 1,
+    borderColor: '#ffccd5',
+  },
+  formHeader: {
+    textAlign: 'center',
+    marginBottom: Spacing.one,
+    color: '#d63384', // Cor puxada para o rosa da logo
+  },
+  input: {
+    backgroundColor: '#FFFFFF',
+    height: 50,
+    borderRadius: Spacing.two,
+    paddingHorizontal: Spacing.three,
+    borderWidth: 1,
+    borderColor: '#ffccd5',
+    fontSize: 16,
+  },
+  button: {
+    backgroundColor: '#ff8fab', // Cor rosa pastel do tema Livraria Girls
+    height: 50,
+    borderRadius: Spacing.two,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: Spacing.two,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    fontSize: 18,
   },
 });
